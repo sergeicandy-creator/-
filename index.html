@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sign2000 Mirror Builder</title>
+
+<style>
+
+/* =====================================
+   RESET
+===================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* =====================================
+   BODY
+===================================== */
+
+body{
+
+font-family:
+'Segoe UI',
+sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#f6f2ea,
+#edf4ed
+);
+
+min-height:100vh;
+
+color:#2f2f2f;
+
+overflow-x:hidden;
+
+}
+
+/* =====================================
+   BACKGROUND GLOW
+===================================== */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:-200px;
+left:-200px;
+
+width:500px;
+height:500px;
+
+background:
+radial-gradient(
+circle,
+rgba(27,94,32,0.14),
+transparent 70%
+);
+
+filter:blur(70px);
+
+z-index:-1;
+
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header{
+
+background:
+linear-gradient(
+135deg,
+#0c2f16,
+#1b5e20
+);
+
+padding:28px;
+
+text-align:center;
+
+font-size:32px;
+
+font-weight:800;
+
+color:white;
+
+letter-spacing:1px;
+
+box-shadow:
+0 12px 35px rgba(0,0,0,0.18);
+
+position:sticky;
+
+top:0;
+
+z-index:99;
+
+}
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.container{
+
+max-width:1200px;
+
+margin:auto;
+
+padding:50px 20px;
+
+}
+
+/* =====================================
+   STEP CARD
+===================================== */
+
+.step{
+
+display:none;
+
+background:
+rgba(255,255,255,0.88);
+
+backdrop-filter:blur(16px);
+
+padding:40px;
+
+border-radius:32px;
+
+box-shadow:
+0 25px 60px rgba(0,0,0,0.08);
+
+animation:fadeUp 0.4s ease;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.step.active{
+display:block;
+}
+
+/* shine */
+
+.step::before{
+
+content:"";
+
+position:absolute;
+
+top:-120px;
+right:-120px;
+
+width:280px;
+height:280px;
+
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,0.5),
+transparent 70%
+);
+
+}
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:
+translateY(25px)
+scale(0.98);
+}
+
+to{
+opacity:1;
+transform:
+translateY(0)
+scale(1);
+}
+
+}
+
+/* =====================================
+   TITLE
+===================================== */
+
+h2{
+
+font-size:40px;
+
+font-weight:800;
+
+margin-bottom:30px;
+
+color:#16391d;
+
+}
+
+/* =====================================
+   SHAPE GRID
+===================================== */
+
+.shape-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:24px;
+
+}
+
+/* =====================================
+   SHAPE CARD
+===================================== */
+
+.shape{
+
+background:
+linear-gradient(
+145deg,
+#ffffff,
+#f5f5f5
+);
+
+padding:45px;
+
+border-radius:28px;
+
+text-align:center;
+
+cursor:pointer;
+
+transition:0.25s;
+
+font-size:26px;
+
+font-weight:700;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,0.06);
+
+border:
+2px solid transparent;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* shine effect */
+
+.shape::before{
+
+content:"";
+
+position:absolute;
+
+top:-50%;
+left:-50%;
+
+width:200%;
+height:200%;
+
+background:
+linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.4),
+transparent
+);
+
+transform:rotate(25deg);
+
+transition:0.6s;
+
+opacity:0;
+
+}
+
+.shape:hover::before{
+
+opacity:1;
+
+left:100%;
+
+}
+
+/* hover */
+
+.shape:hover{
+
+transform:
+translateY(-10px)
+scale(1.03);
+
+box-shadow:
+0 25px 50px rgba(0,0,0,0.12);
+
+}
+
+/* click */
+
+.shape:active{
+
+transform:scale(0.96);
+
+}
+
+/* selected */
+
+.shape.selected{
+
+border:
+3px solid #1b5e20;
+
+background:
+linear-gradient(
+135deg,
+#eef8ef,
+#e2f4e4
+);
+
+box-shadow:
+0 25px 50px rgba(27,94,32,0.16);
+
+}
+
+/* =====================================
+   LABEL
+===================================== */
+
+label{
+
+display:block;
+
+margin-top:22px;
+
+font-size:17px;
+
+font-weight:700;
+
+color:#23422b;
+
+}
+
+/* =====================================
+   INPUT
+===================================== */
+
+input,
+select{
+
+width:100%;
+
+padding:18px;
+
+margin-top:12px;
+
+border-radius:18px;
+
+border:
+1px solid #d9d9d9;
+
+font-size:17px;
+
+background:white;
+
+transition:0.2s;
+
+}
+
+input:focus,
+select:focus{
+
+outline:none;
+
+border:
+1px solid #1b5e20;
+
+box-shadow:
+0 0 0 5px rgba(27,94,32,0.12);
+
+transform:scale(1.01);
+
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+button{
+
+width:100%;
+
+margin-top:35px;
+
+padding:18px;
+
+border:none;
+
+border-radius:20px;
+
+font-size:20px;
+
+font-weight:800;
+
+cursor:pointer;
+
+transition:0.22s;
+
+background:
+linear-gradient(
+135deg,
+#1b5e20,
+#2e7d32
+);
+
+color:white;
+
+box-shadow:
+0 18px 35px rgba(27,94,32,0.22);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/* hover */
+
+button:hover{
+
+transform:
+translateY(-3px)
+scale(1.02);
+
+}
+
+/* shine */
+
+button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+left:-120%;
+
+width:120%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,0.35),
+transparent
+);
+
+transition:0.5s;
+
+}
+
+button:hover::before{
+
+left:120%;
+
+}
+
+/* =====================================
+   PREVIEW
+===================================== */
+
+.preview-wrap{
+
+margin-top:40px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:50px;
+
+background:
+linear-gradient(
+145deg,
+#ffffff,
+#f3f3f3
+);
+
+border-radius:28px;
+
+box-shadow:
+inset 0 0 20px rgba(255,255,255,0.7),
+0 20px 40px rgba(0,0,0,0.06);
+
+}
+
+/* =====================================
+   MIRROR PREVIEW
+===================================== */
+
+#mirrorPreview{
+
+transition:0.4s;
+
+}
+
+/* hover */
+
+#mirrorPreview:hover{
+
+transform:
+scale(1.05)
+rotate(-1deg);
+
+}
+
+/* =====================================
+   PRICE
+===================================== */
+
+.price{
+
+margin-top:35px;
+
+padding:40px;
+
+border-radius:28px;
+
+background:
+linear-gradient(
+145deg,
+#ffffff,
+#f6f6f6
+);
+
+text-align:center;
+
+box-shadow:
+0 20px 45px rgba(0,0,0,0.08);
+
+}
+
+.price-main{
+
+font-size:72px;
+
+font-weight:900;
+
+color:#14551d;
+
+letter-spacing:-2px;
+
+text-shadow:
+0 4px 15px rgba(20,85,29,0.15);
+
+}
+
+.price-sub{
+
+margin-top:10px;
+
+font-size:18px;
+
+color:#666;
+
+}
+
+.profit{
+
+margin-top:18px;
+
+display:inline-block;
+
+padding:12px 18px;
+
+border-radius:999px;
+
+background:
+linear-gradient(
+135deg,
+#1b5e20,
+#2e7d32
+);
+
+color:white;
+
+font-weight:700;
+
+}
+
+/* =====================================
+   DETAIL
+===================================== */
+
+.detail{
+
+margin-top:25px;
+
+padding:24px;
+
+border-radius:20px;
+
+background:
+rgba(245,245,245,0.8);
+
+line-height:2;
+
+font-size:16px;
+
+text-align:left;
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:768px){
+
+.container{
+padding:24px 14px;
+}
+
+.shape-grid{
+grid-template-columns:1fr;
+}
+
+.shape{
+padding:35px;
+font-size:22px;
+}
+
+h2{
+font-size:32px;
+}
+
+.price-main{
+font-size:50px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+SIGN2000 MIRROR BUILDER
+
+</header>
+
+<div class="container">
+
+<!-- STEP 1 -->
+
+<div id="step1" class="step active">
+
+<h2>เลือกรูปทรงกระจก</h2>
+
+<div class="shape-grid">
+
+<div class="shape" data-shape="rect">
+⬛<br><br>
+สี่เหลี่ยม
+</div>
+
+<div class="shape" data-shape="circle">
+⚪<br><br>
+วงกลม
+</div>
+
+<div class="shape" data-shape="capsule">
+⬭<br><br>
+แคปซูล
+</div>
+
+<div class="shape" data-shape="custom">
+✏️<br><br>
+กำหนดเอง
+</div>
+
+</div>
+
+<button id="nextBtn">ถัดไป</button>
+
+</div>
+
+<!-- RECT STEP -->
+
+<div id="rectStep" class="step">
+
+<h2>กำหนดขนาด</h2>
+
+<label>กว้าง (cm)</label>
+<input id="width" type="number" value="60">
+
+<label>สูง (cm)</label>
+<input id="height" type="number" value="80">
+
+<button id="rectNext">ถัดไป</button>
+
+</div>
+
+<!-- CIRCLE STEP -->
+
+<div id="circleStep" class="step">
+
+<h2>กำหนดรัศมี</h2>
+
+<label>รัศมี (cm)</label>
+<input id="radius" type="number" value="40">
+
+<button id="circleNext">ถัดไป</button>
+
+</div>
+
+<!-- OPTION STEP -->
+
+<div id="optionStep" class="step">
+
+<h2>เลือก Option</h2>
+
+<label>ทิศทางไฟ</label>
+
+<select id="lightType">
+
+<option value="front">ออกหน้า</option>
+<option value="back">ออกหลัง</option>
+<option value="both">หน้า + หลัง</option>
+
+</select>
+
+<label>ระบบสีไฟ</label>
+
+<select id="colorType">
+
+<option value="single">สีเดียว</option>
+<option value="triple">3 สี</option>
+
+</select>
+
+<label>Switch</label>
+
+<select id="switchType">
+
+<option value="touch">Touch</option>
+<option value="ir">IR Wave</option>
+
+</select>
+
+<label>Defog</label>
+
+<select id="defog">
+
+<option value="no">ไม่มี</option>
+<option value="yes">มี</option>
+
+</select>
+
+<button id="calcBtn">
+
+คำนวณราคา
+
+</button>
+
+</div>
+
+<!-- RESULT -->
+
+<div id="resultStep" class="step">
+
+<h2>ราคาโดยประมาณ</h2>
+
+<div class="preview-wrap">
+
+<div id="mirrorPreview"></div>
+
+</div>
+
+<div id="price" class="price"></div>
+
+<button onclick="location.reload()">
+
+เริ่มใหม่
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+let selectedShape="rect"
+
+/* =====================================
+   SHAPE SELECT
+===================================== */
+
+document.querySelectorAll(".shape").forEach(shape=>{
+
+shape.onclick=function(){
+
+document.querySelectorAll(".shape").forEach(x=>{
+x.classList.remove("selected")
+})
+
+this.classList.add("selected")
+
+this.style.transform="scale(1.12)"
+
+setTimeout(()=>{
+this.style.transform="scale(1.03)"
+},120)
+
+selectedShape=this.dataset.shape
+
+}
+
+})
+
+/* =====================================
+   STEP
+===================================== */
+
+function showStep(id){
+
+document.querySelectorAll(".step").forEach(step=>{
+step.classList.remove("active")
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+/* =====================================
+   NEXT
+===================================== */
+
+document.getElementById("nextBtn").onclick=function(){
+
+if(selectedShape==="custom"){
+
+alert("กรุณาติดต่อทีมงาน Sign2000")
+return
+
+}
+
+if(selectedShape==="circle"){
+
+showStep("circleStep")
+
+}else{
+
+showStep("rectStep")
+
+}
+
+}
+
+document.getElementById("rectNext").onclick=function(){
+showStep("optionStep")
+}
+
+document.getElementById("circleNext").onclick=function(){
+showStep("optionStep")
+}
+
+/* =====================================
+   CALCULATE
+===================================== */
+
+document.getElementById("calcBtn").onclick=function(){
+
+let width=
+parseFloat(document.getElementById("width")?.value || 60)
+
+let height=
+parseFloat(document.getElementById("height")?.value || 80)
+
+let radius=
+parseFloat(document.getElementById("radius")?.value || 40)
+
+let lightType=
+document.getElementById("lightType").value
+
+let colorType=
+document.getElementById("colorType").value
+
+let switchType=
+document.getElementById("switchType").value
+
+let defog=
+document.getElementById("defog").value
+
+/* AREA */
+
+let areaSqft=0
+
+if(selectedShape==="circle"){
+
+let diameter=radius*2
+
+areaSqft=
+((diameter/30.48)*(diameter/30.48))*0.785
+
+}else{
+
+areaSqft=
+(width/30.48)*(height/30.48)
+
+}
+
+/* MULTIPLIER */
+
+let shapeMultiplier=1
+
+if(selectedShape==="capsule"){
+shapeMultiplier=1.18
+}
+
+if(selectedShape==="circle"){
+shapeMultiplier=1.12
+}
+
+/* COST */
+
+let mirrorCost=areaSqft*220
+
+let processCost=areaSqft*85
+
+let frameCost=areaSqft*70
+
+let ledCost=0
+
+if(lightType==="front"){
+ledCost=650
+}
+
+if(lightType==="back"){
+ledCost=850
+}
+
+if(lightType==="both"){
+ledCost=1450
+}
+
+let driverCost=0
+
+if(colorType==="single"){
+driverCost=450
+}
+
+if(colorType==="triple"){
+driverCost=1200
+}
+
+let switchCost=0
+
+if(switchType==="touch"){
+switchCost=350
+}
+
+if(switchType==="ir"){
+switchCost=850
+}
+
+let defogCost=0
+
+if(defog==="yes"){
+defogCost=1500
+}
+
+let overhead=
+(areaSqft*120)+650
+
+let rawCost=
+
+(
+mirrorCost+
+processCost+
+frameCost+
+ledCost+
+driverCost+
+switchCost+
+defogCost+
+overhead
+)
+
+*shapeMultiplier
+
+/* NET PROFIT */
+
+let targetNetProfit=0.42
+
+let sellPrice=
+rawCost/(1-targetNetProfit)
+
+/* MIN */
+
+if(sellPrice<3900){
+
+sellPrice=3900
+
+}
+
+/* ROUND */
+
+sellPrice=
+Math.ceil(sellPrice/100)*100
+
+/* RESULT */
+
+document.getElementById("price").innerHTML=`
+
+<div class="price-main">
+
+฿ ${sellPrice.toLocaleString()}
+
+</div>
+
+<div class="price-sub">
+
+ราคาประมาณการรวมกำไรสุทธิแล้ว
+
+</div>
+
+<div class="profit">
+
+NET PROFIT ${(targetNetProfit*100).toFixed(0)}%
+
+</div>
+
+<div class="detail">
+
+พื้นที่:
+${areaSqft.toFixed(2)} ตรฟ<br>
+
+ต้นทุนกระจก:
+${mirrorCost.toFixed(0)} บาท<br>
+
+LED + Driver:
+${(ledCost+driverCost).toFixed(0)} บาท<br>
+
+Switch:
+${switchCost.toFixed(0)} บาท<br>
+
+Defog:
+${defogCost.toFixed(0)} บาท<br>
+
+Overhead:
+${overhead.toFixed(0)} บาท<br>
+
+Multiplier:
+x${shapeMultiplier}<br>
+
+<hr style="margin:18px 0">
+
+ต้นทุนรวม:
+${rawCost.toFixed(0)} บาท
+
+</div>
+
+`
+
+updatePreview(width,height,radius)
+
+showStep("resultStep")
+
+}
+
+/* =====================================
+   PREVIEW
+===================================== */
+
+function updatePreview(width,height,radius){
+
+let preview=
+document.getElementById("mirrorPreview")
+
+if(selectedShape==="circle"){
+
+let size=radius*2
+
+preview.style.width=size+"px"
+preview.style.height=size+"px"
+
+preview.style.borderRadius="50%"
+
+}
+else if(selectedShape==="capsule"){
+
+preview.style.width=width+"px"
+preview.style.height=height+"px"
+
+preview.style.borderRadius=
+(height/2)+"px"
+
+}
+else{
+
+preview.style.width=width+"px"
+preview.style.height=height+"px"
+
+preview.style.borderRadius="16px"
+
+}
+
+/* glow */
+
+let glow=
+"rgba(255,240,200,0.9)"
+
+preview.style.background=
+"linear-gradient(135deg,#ffffff,#dcdcdc,#f8f8f8)"
+
+preview.style.boxShadow=`
+
+inset 0 0 25px rgba(255,255,255,0.9),
+
+inset 0 0 40px rgba(0,0,0,0.08),
+
+0 20px 40px rgba(0,0,0,0.15),
+
+0 0 50px ${glow}
+
+`
+
+preview.style.border=
+"6px solid rgba(255,255,255,0.6)"
+
+preview.style.outline=
+"4px solid "+glow
+
+preview.style.outlineOffset="-12px"
+
+}
+
+</script>
+
+</body>
+</html>
